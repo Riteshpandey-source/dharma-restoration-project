@@ -33,6 +33,16 @@ const ProgramsPreview = () => {
     }
   ];
 
+  const handleBrochureClick = (programName: string) => {
+    console.log(`Opening brochure for ${programName}`);
+    alert(`Brochure for ${programName} will be available soon!`);
+  };
+
+  const handleInterestClick = (programName: string) => {
+    console.log(`Expressing interest in ${programName}`);
+    alert(`Thank you for your interest in ${programName}! We will contact you soon.`);
+  };
+
   return (
     <section id="programs" className="py-20 bg-gradient-to-b from-gray-50 to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -64,10 +74,16 @@ const ProgramsPreview = () => {
                   </p>
                   
                   <div className="flex space-x-3">
-                    <button className={`${program.textColor} bg-gray-50 hover:bg-gray-100 px-4 py-2 rounded-lg text-sm font-medium transition-colors`}>
+                    <button 
+                      onClick={() => handleBrochureClick(program.name)}
+                      className={`${program.textColor} bg-gray-50 hover:bg-gray-100 px-4 py-2 rounded-lg text-sm font-medium transition-colors`}
+                    >
                       Brochure
                     </button>
-                    <button className={`${program.textColor} border border-current hover:bg-current hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-all`}>
+                    <button 
+                      onClick={() => handleInterestClick(program.name)}
+                      className={`${program.textColor} border border-current hover:bg-current hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-all`}
+                    >
                       Express Interest
                     </button>
                   </div>
@@ -78,7 +94,10 @@ const ProgramsPreview = () => {
         </div>
 
         <div className="text-center mt-12">
-          <button className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+          <button 
+            onClick={() => alert('All programs page will be available soon!')}
+            className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+          >
             Explore All Programs
           </button>
         </div>

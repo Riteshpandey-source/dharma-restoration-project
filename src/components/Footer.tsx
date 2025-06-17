@@ -12,6 +12,19 @@ const Footer = () => {
     { name: 'Newsletter', href: '#', icon: '📧' }
   ];
 
+  const handleSahyogiClick = () => {
+    console.log('Becoming a Sahyogi');
+    const element = document.getElementById('get-involved');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleSocialClick = (socialName: string) => {
+    console.log(`Opening ${socialName}`);
+    alert(`${socialName} link will be available soon!`);
+  };
+
   return (
     <footer className="bg-gray-900 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -39,7 +52,10 @@ const Footer = () => {
 
         {/* CTA */}
         <div className="text-center mb-12">
-          <button className="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+          <button 
+            onClick={handleSahyogiClick}
+            className="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+          >
             Choose Your Contribution → Become a Sahyogi
           </button>
         </div>
@@ -58,14 +74,14 @@ const Footer = () => {
             <h4 className="text-lg font-semibold mb-4">Follow Us</h4>
             <div className="flex space-x-4">
               {socialLinks.map((link, index) => (
-                <a 
+                <button
                   key={index}
-                  href={link.href}
+                  onClick={() => handleSocialClick(link.name)}
                   className="w-12 h-12 bg-gray-700 hover:bg-orange-600 rounded-full flex items-center justify-center text-xl transition-colors duration-300"
                   title={link.name}
                 >
                   {link.icon}
-                </a>
+                </button>
               ))}
             </div>
           </div>

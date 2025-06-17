@@ -29,6 +29,21 @@ const GetInvolved = () => {
     }
   ];
 
+  const handleJoinClick = (wayTitle: string) => {
+    console.log(`Joining ${wayTitle}`);
+    alert(`Thank you for your interest in ${wayTitle}! We will contact you soon.`);
+  };
+
+  const handleWhatsAppClick = () => {
+    console.log('Joining WhatsApp community');
+    alert('WhatsApp community link will be shared soon!');
+  };
+
+  const handleApplicationClick = () => {
+    console.log('Filling application form');
+    alert('Application form will be available soon!');
+  };
+
   return (
     <section id="get-involved" className="py-20 bg-gradient-to-b from-gray-800 to-gray-900 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -53,7 +68,10 @@ const GetInvolved = () => {
                 </div>
                 <h3 className="text-xl font-bold mb-3">{way.title}</h3>
                 <p className="text-gray-300 mb-6">{way.description}</p>
-                <button className="bg-white text-gray-800 hover:bg-gray-100 px-6 py-2 rounded-full font-semibold transition-colors">
+                <button 
+                  onClick={() => handleJoinClick(way.title)}
+                  className="bg-white text-gray-800 hover:bg-gray-100 px-6 py-2 rounded-full font-semibold transition-colors"
+                >
                   Join Now
                 </button>
               </div>
@@ -67,10 +85,16 @@ const GetInvolved = () => {
             Join our WhatsApp community and co-create the future
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-orange-600 hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105">
+            <button 
+              onClick={handleWhatsAppClick}
+              className="bg-white text-orange-600 hover:bg-gray-100 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105"
+            >
               Join WhatsApp Community
             </button>
-            <button className="border-2 border-white text-white hover:bg-white hover:text-orange-600 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105">
+            <button 
+              onClick={handleApplicationClick}
+              className="border-2 border-white text-white hover:bg-white hover:text-orange-600 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105"
+            >
               Fill Application Form
             </button>
           </div>

@@ -2,6 +2,11 @@
 import React from 'react';
 
 const TemplesPreview = () => {
+  const handleLearnMoreClick = () => {
+    console.log('Learning more about temple work');
+    alert('Temple work details page will be available soon!');
+  };
+
   return (
     <section id="temples" className="py-20 bg-gradient-to-b from-orange-50 to-amber-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -75,7 +80,10 @@ const TemplesPreview = () => {
         </div>
 
         <div className="text-center mt-12">
-          <button className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+          <button 
+            onClick={handleLearnMoreClick}
+            className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
+          >
             Learn About Our Temple Work
           </button>
         </div>
