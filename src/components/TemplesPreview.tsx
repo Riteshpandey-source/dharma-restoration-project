@@ -1,10 +1,11 @@
-
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const TemplesPreview = () => {
+  const navigate = useNavigate();
+
   const handleLearnMoreClick = () => {
-    console.log('Learning more about temple work');
-    alert('Temple work details page will be available soon!');
+    navigate('/temples');
   };
 
   return (

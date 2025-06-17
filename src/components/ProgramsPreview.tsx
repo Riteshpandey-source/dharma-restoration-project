@@ -1,7 +1,10 @@
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const ProgramsPreview = () => {
+  const navigate = useNavigate();
+  
   const programs = [
     {
       name: 'Antaryatra',
@@ -95,7 +98,7 @@ const ProgramsPreview = () => {
 
         <div className="text-center mt-12">
           <button 
-            onClick={() => alert('All programs page will be available soon!')}
+            onClick={() => navigate('/programs')}
             className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
           >
             Explore All Programs
