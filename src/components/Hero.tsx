@@ -1,13 +1,9 @@
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const Hero = () => {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const navigate = useNavigate();
 
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
@@ -37,13 +33,13 @@ const Hero = () => {
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style={{ animationDelay: '1s' }}>
           <button 
-            onClick={() => scrollToSection('get-involved')}
+            onClick={() => navigate('/contact')}
             className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
           >
             Begin Your Journey
           </button>
           <button 
-            onClick={() => scrollToSection('mission')}
+            onClick={() => navigate('/programs')}
             className="border-2 border-white text-white hover:bg-white hover:text-gray-800 px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105"
           >
             Explore Our Mission

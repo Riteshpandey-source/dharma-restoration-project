@@ -1,7 +1,8 @@
-
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const Footer = () => {
+  const navigate = useNavigate();
   const coreValues = ['Dharma', 'Dignity', 'Service', 'Sustainability', 'Synchronicity'];
   
   const socialLinks = [
@@ -13,11 +14,7 @@ const Footer = () => {
   ];
 
   const handleSahyogiClick = () => {
-    console.log('Becoming a Sahyogi');
-    const element = document.getElementById('get-involved');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    navigate('/contact');
   };
 
   const handleSocialClick = (socialName: string) => {

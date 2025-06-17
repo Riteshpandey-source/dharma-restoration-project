@@ -1,7 +1,9 @@
-
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const GetInvolved = () => {
+  const navigate = useNavigate();
+  
   const sevaWays = [
     {
       title: 'Education',
@@ -30,18 +32,15 @@ const GetInvolved = () => {
   ];
 
   const handleJoinClick = (wayTitle: string) => {
-    console.log(`Joining ${wayTitle}`);
-    alert(`Thank you for your interest in ${wayTitle}! We will contact you soon.`);
+    navigate('/contact');
   };
 
   const handleWhatsAppClick = () => {
-    console.log('Joining WhatsApp community');
-    alert('WhatsApp community link will be shared soon!');
+    navigate('/contact');
   };
 
   const handleApplicationClick = () => {
-    console.log('Filling application form');
-    alert('Application form will be available soon!');
+    navigate('/contact');
   };
 
   return (
